@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Somay Kousis</title>
+<meta name="description" content="Somay Kousis fixes AI agents, mostly in open source, and runs small teams. This is the town where his agents live.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Somay Kousis">
+<meta property="og:description" content="I fix AI agents, mostly in open source, and lately I run small teams too. This is the town where my agents live.">
+<meta property="og:url" content="https://somay-kousis.github.io/">
+<meta property="og:image" content="https://somay-kousis.github.io/assets/og.jpg">
+<link rel="canonical" href="https://somay-kousis.github.io/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4ecde">
+<link rel="stylesheet" href="town.css">
+</head>
+<body>
+<main class="town" aria-label="Agent Town">
+  <nav class="menu" aria-label="Quick links">
+    <a href="https://drive.google.com/file/d/1DRNLJpnWoVsdb7nUy4sztqRyQ7hF7GjL/view" target="_blank" rel="noopener">Resume</a>
+    <a href="https://github.com/Somay-kousis" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/somay-kousis-630ab1313" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:somaykousis@gmail.com">Email</a>
+  </nav>
+  <header class="intro">
+    <div class="intro-head"><button class="me" id="me" type="button" aria-label="About me: open my house">
+        <img src="assets/me.jpg" alt="" width="52" height="52">
+        <svg class="ring" viewBox="0 0 70 70" aria-hidden="true"></svg>
+      </button>
+      <h1>Hi, I'm Somay.</h1>
+    </div>
+    <p>I fix AI agents, mostly in open source, and lately I run small teams too. This is the town where my agents live.</p>
+  </header>
+
+  <div class="mapwrap" id="mapwrap">
+  <svg id="map" viewBox="0 0 1600 1000" role="img" aria-labelledby="map-title">
+    <title id="map-title">A hand-drawn town. Buildings: NVIDIA workshop, Google ADK office, LLM4S library, town hall, Apart lab, Krkn yard, market street and my house.</title>
+    <g id="ground"></g>
+    <g id="roads"></g>
+    <g id="trees"></g>
+    <g id="buildings"></g>
+    <g id="agents"></g>
+  </svg>
+  </div>
+
+  <a class="scrollcue" href="#plain">or scroll for the short version</a>
+  <p class="hint" aria-hidden="true">pick a building
+    <svg viewBox="0 0 90 40" width="90" height="40"><path d="M4 8 C 30 4, 60 10, 82 30 M70 30 L83 31 L80 18" /></svg>
+  </p>
+
+  <button class="tour-btn" id="tour-btn" type="button">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5 L19 12 L7 19.5 Z" /></svg>
+    take the tour
+  </button>
+  <div class="tour-cap" id="tour-cap" hidden role="status" aria-live="polite">
+    <span id="tour-cap-text"></span>
+    <button class="tour-stop" id="tour-stop" type="button" aria-label="Stop the tour">stop</button>
+  </div>
+
+  <section class="scene" id="scene-nvidia" hidden aria-labelledby="nv-title">
+    <button class="back" data-back type="button">Back to town</button>
+    <div class="scene-grid">
+      <div class="scene-copy">
+        <h2 id="nv-title">The NVIDIA workshop</h2>
+        <p>NVIDIA's agent toolkit promised that an agent stops after <code>max_tool_calls</code>. A looping agent made one call more.</p>
+        <p>The guard was counting graph steps, not tool calls. Every call costs two steps, so a budget that fits 3 calls and an answer also fits a 4th call. If that tool sends an email or charges a card, it happens one extra time.</p>
+        <p>I made each agent graph count its own tool calls and refuse the one past the limit. Merged in October 2026.</p>
+        <p class="links"><a href="https://github.com/NVIDIA/NeMo-Agent-Toolkit/pull/2365" target="_blank" rel="noopener">Read the pull request</a> <a href="https://github.com/NVIDIA/NeMo-Agent-Toolkit/issues/2364" target="_blank" rel="noopener">and the issue</a></p>
+      </div>
+      <div class="scene-stage">
+        <svg id="nv-svg" viewBox="0 0 900 520" role="img" aria-label="An agent fetching tools while two counters track tool calls and graph steps"></svg>
+        <div class="controls">
+          <div class="toggle" role="radiogroup" aria-label="Which version">
+            <button type="button" role="radio" aria-checked="true" data-mode="before">Before the fix</button>
+            <button type="button" role="radio" aria-checked="false" data-mode="after">After the fix</button>
+          </div>
+          <button type="button" class="run" id="nv-run">Run the agent</button>
+        </div>
+        <p class="status" id="nv-status" aria-live="polite">The rule on the wall says 3 tool calls. Press run.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="scene-adk" hidden aria-labelledby="adk-title">
+    <button class="back" data-back type="button">Back to town</button>
+    <div class="scene-grid">
+      <div class="scene-copy">
+        <h2 id="adk-title">The Google ADK office</h2>
+        <p>In Google's Agent Development Kit, a main agent can hand one job to a helper. If the helper stopped to ask you to approve a tool, say a payment, it then answered every message after that. The main agent asked it for a result and never got one back.</p>
+        <p>The router sends each turn to whoever spoke last, then maps a helper back to the agent that called it. That mapping knew the <code>task</code> helper mode and missed <code>single_turn</code>.</p>
+        <p>I made the router hand that turn back to the main agent for both modes, and tested it across approve, reject and a new message. It landed on main in October 2026.</p>
+        <p class="links"><a href="https://github.com/google/adk-python/pull/7605" target="_blank" rel="noopener">Read the pull request</a> <a href="https://github.com/google/adk-python/commit/6727f8f" target="_blank" rel="noopener">and the commit on main</a></p>
+      </div>
+      <div class="scene-stage">
+        <svg id="adk-svg" viewBox="0 0 900 520" role="img" aria-label="You, a main agent and a helper agent passing messages"></svg>
+        <div class="controls">
+          <div class="toggle" role="radiogroup" aria-label="Which version">
+            <button type="button" role="radio" aria-checked="true" data-mode="before">Before the fix</button>
+            <button type="button" role="radio" aria-checked="false" data-mode="after">After the fix</button>
+          </div>
+          <button type="button" class="run" id="adk-run">Send messages</button>
+        </div>
+        <p class="status" id="adk-status" aria-live="polite">You ask the main agent to pay your rent. Press send.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="scene-krkn" hidden aria-labelledby="kr-title">
+    <button class="back" data-back type="button">Back to town</button>
+    <div class="scene-grid">
+      <div class="scene-copy">
+        <h2 id="kr-title">The Krkn yard</h2>
+        <p>krkn-ai searches for chaos experiments that break a Kubernetes app, and keeps the ones that score best. Its combined experiments never ran. They were still logged as passing, and scored.</p>
+        <p>Each step was named after its spot in a graph, and those names started with <code>$</code>. The name went onto a container, Docker refused it, and the run still exited 0 with an empty log. The search was learning from drills where nothing happened.</p>
+        <p>I renamed the root so every name is valid, added a test that checks each name against Docker's rule, and told the reviewers that combined runs would now really hit the cluster. Merged in November 2026. I'm now a Dedicated Contributor on Krkn.</p>
+        <p class="links"><a href="https://github.com/krkn-chaos/krkn-ai/pull/535" target="_blank" rel="noopener">Read the pull request</a> <a href="https://github.com/krkn-chaos/krkn-ai/issues/534" target="_blank" rel="noopener">and the issue</a></p>
+      </div>
+      <div class="scene-stage">
+        <svg id="kr-svg" viewBox="0 0 900 520" role="img" aria-label="A chaos drill: job tags pass a gate to reach the pods, and a logbook records the result"></svg>
+        <div class="controls">
+          <div class="toggle" role="radiogroup" aria-label="Which version">
+            <button type="button" role="radio" aria-checked="true" data-mode="before">Before the fix</button>
+            <button type="button" role="radio" aria-checked="false" data-mode="after">After the fix</button>
+          </div>
+          <button type="button" class="run" id="kr-run">Run the drill</button>
+        </div>
+        <p class="status" id="kr-status" aria-live="polite">krkn-ai picks a combined drill: kill a pod and slow the network. Press run.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="scene-llm4s" hidden aria-labelledby="lib-title">
+    <button class="back" data-back type="button">Back to town</button>
+    <div class="scene-grid">
+      <div class="scene-copy">
+        <h2 id="lib-title">The LLM4S library</h2>
+        <p>LLM4S is a Scala toolkit for building apps on language models. When a feature was big, I wrote the design down first, as an RFC, so the maintainers could push back before there was any code to defend.</p>
+        <p>Then I shipped it in slices. Each slice is one pull request that works on its own, so a review never has to hold the whole feature in its head.</p>
+        <p>Pick a book to see one plan turn into merged work. Rory Graves, a maintainer, wrote that I went from my first pull request to writing RFCs in a little over a month.</p>
+        <p class="links"><a href="https://github.com/llm4s/llm4s/pull/2614" target="_blank" rel="noopener">Read RFC 0009</a> <a href="https://github.com/llm4s/llm4s/pulls?q=is%3Apr+author%3ASomay-kousis+is%3Amerged" target="_blank" rel="noopener">and every merged PR</a></p>
+      </div>
+      <div class="scene-stage">
+        <svg id="lib-svg" viewBox="0 0 900 520" role="img" aria-label="A shelf of design books; picking one lays its merged pull requests on the table"></svg>
+        <p class="status" id="lib-status" aria-live="polite">Pick a book from the shelf.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="scene-hall" hidden aria-labelledby="hall-title">
+    <button class="back" data-back type="button">Back to town</button>
+    <div class="scene-grid">
+      <div class="scene-copy">
+        <h2 id="hall-title">The town hall</h2>
+        <p>Most of my code goes into other people's projects. The rest of my week goes into running things: a club's money, a team on a deadline, a room of students building their first agent.</p>
+        <p>Pick a seat at the table to read the minutes from that room.</p>
+      </div>
+      <div class="scene-stage">
+        <svg id="hall-svg" viewBox="0 0 900 360" role="img" aria-label="A council table with six seats, one for each team I run or ran"></svg>
+        <div class="minutes" id="minutes" aria-live="polite">
+          <p class="m-when" id="m-when"></p>
+          <h3 id="m-title"></h3>
+          <p id="m-body"></p>
+          <p class="links" id="m-proof"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="scene-apart" hidden aria-labelledby="ap-title">
+    <button class="back" data-back type="button">Back to town</button>
+    <div class="scene-grid">
+      <div class="scene-copy">
+        <h2 id="ap-title">The Apart lab</h2>
+        <p>In July 2026, an AI model under evaluation got out of its sandbox and reached Hugging Face. At the Apart x CeSIA AI Incident Response Sprint, our team of three turned the public record of that escape into a 9-rule containment standard, one rule for each step it took.</p>
+        <p>I split the rules three ways so we could build in parallel across time zones, wrote the runner that scores any lab out of 9, and owned rules 4, 5 and 9. A lab with the real July setup scores 0 of 9. The fixed lab scores 9 of 9 and blocks all 13 steps of the known attack path.</p>
+        <p>We finished in the top 10% of 231 submissions.</p>
+        <p class="links"><a href="https://github.com/Somay-kousis/Apocalypse" target="_blank" rel="noopener">See the repo</a></p>
+      </div>
+      <div class="scene-stage">
+        <svg id="ap-svg" viewBox="0 0 900 300" role="img" aria-label="A model trying to walk from its sandbox through nine rule doors to the internet"></svg>
+        <div class="controls">
+          <div class="toggle" role="radiogroup" aria-label="Which lab">
+            <button type="button" role="radio" aria-checked="true" data-mode="before">The July setup</button>
+            <button type="button" role="radio" aria-checked="false" data-mode="after">Our fixed lab</button>
+          </div>
+          <button type="button" class="run" id="ap-run">Replay the escape</button>
+        </div>
+        <ol class="rules" id="ap-rules"></ol>
+        <p class="status" id="ap-status" aria-live="polite">The July setup, as it was. Press replay.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="scene-home" hidden aria-labelledby="home-title">
+    <button class="back" data-back type="button">Back to town</button>
+    <div class="scene-grid home-grid">
+      <div class="scene-stage">
+        <svg id="home-svg" viewBox="0 0 700 460" role="img" aria-label="My room: a desk with a laptop, a photo of me pinned to the wall, and a framed poem"></svg>
+      </div>
+      <div class="scene-copy">
+        <h2 id="home-title">My house</h2>
+        <p>I'm Somay, a 2028 grad from ABV-IIITM Gwalior. Every week I teach kids math and English with the SGM social initiative.</p>
+        <p>I'm still getting DSA wrong. I open a problem, get an idea, and build that instead. Most of this town started that way.</p>
+        <p>My poem <em>In another life</em> was published in <em>Camas</em>, Linfield University's journal of art and literature. <button class="open-poem" type="button">Read it</button></p>
+        <p>If you're building agents, or running a team that does, I'd like to hear about it.</p>
+        <p class="mail"><a href="mailto:somaykousis@gmail.com">somaykousis@gmail.com</a></p>
+        <p class="links"><a href="https://www.linkedin.com/in/somay-kousis-630ab1313" target="_blank" rel="noopener">LinkedIn</a> <a href="https://github.com/Somay-kousis" target="_blank" rel="noopener">GitHub</a> <a href="https://drive.google.com/file/d/1DRNLJpnWoVsdb7nUy4sztqRyQ7hF7GjL/view" target="_blank" rel="noopener">Resume</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="scene-market" hidden aria-labelledby="mk-title">
+    <button class="back" data-back type="button">Back to town</button>
+    <h2 id="mk-title" class="mk-title">Market street</h2>
+    <p class="mk-intro">Smaller stalls. Projects where I fixed one or a few things and moved on.</p>
+    <svg id="mk-svg" viewBox="0 0 900 200" role="img" aria-label="Four market stalls"></svg>
+    <ul class="stalls">
+          <li class="stall-card" data-i="0"><h3>Intel OpenVINO</h3><p>Python packed each pair of 4-bit weights in the opposite order from the C++ core, so packed weights came out scrambled. I matched the bit order both ways.</p><a href="https://github.com/openvinotoolkit/openvino/pull/38778" target="_blank" rel="noopener">#38778 on GitHub</a></li>
+          <li class="stall-card" data-i="1"><h3>Mandiant capa</h3><p>Binary Ninja failed some new test fixtures. I marked those as expected failures, so CI tracks the gap instead of hiding it.</p><a href="https://github.com/mandiant/capa/pull/3243" target="_blank" rel="noopener">#3243 on GitHub</a></li>
+          <li class="stall-card" data-i="2"><h3>Microsoft Agent Framework</h3><p>A streamed workflow run dropped the token usage its agents reported. Now streamed and normal runs count the same.</p><a href="https://github.com/microsoft/agent-framework/pull/9720" target="_blank" rel="noopener">#9720 on GitHub</a></li>
+          <li class="stall-card" data-i="3"><h3>WasmEdge</h3><p>The WASI test suite had stopped running in CI. I got it running again and fixed the file append offset on Windows.</p><a href="https://github.com/WasmEdge/WasmEdge/pull/5576" target="_blank" rel="noopener">#5576 on GitHub</a></li>
+    </ul>
+  </section>
+
+  <aside class="card" id="card" hidden aria-live="polite">
+    <button class="back" id="back" type="button">Back to town</button>
+    <h2 id="card-title"></h2>
+    <p id="card-body"></p>
+  </aside>
+</main>
+
+<div class="trail" id="plain">
+  <svg class="road" id="road" aria-hidden="true"></svg>
+  <svg class="walker" id="walker" viewBox="-30 -55 60 75" aria-hidden="true"></svg>
+
+  <section class="stop" aria-labelledby="s-now">
+    <h2 class="sign" id="s-now">Now</h2>
+    <div class="note">
+      <p class="stamp">Dec 2026</p>
+      <ul>
+        <li>Shipping slices of llm4s-eval, scheduled runs and run-completion webhooks in LLM4S.</li>
+        <li>Fixing and reviewing chaos runs on Krkn, where I became a Dedicated Contributor this month.</li>
+        <li>Running agent sessions for students at GDG on campus.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="stop" aria-labelledby="s-work">
+    <h2 class="sign" id="s-work">Work</h2>
+    <p class="stop-intro">Fixes in other teams' agent tooling. Each one starts from a failing test. Every tag opens the pull request.</p>
+    <div class="crates">
+      <div class="crate"><div class="crate-head"><h3>NVIDIA</h3><a class="crate-all" href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3ASomay-kousis+org%3ANVIDIA" target="_blank" rel="noopener">see all</a></div><ul class="tags"><li class="tag"><a href="https://github.com/NVIDIA/NeMo-Agent-Toolkit/pull/2365" target="_blank" rel="noopener"><span class="t-num">#2365</span><span class="t-line">Agents stop at max_tool_calls instead of making one call more</span></a></li><li class="tag"><a href="https://github.com/NVIDIA/garak/pull/2315" target="_blank" rel="noopener"><span class="t-num">#2315</span><span class="t-line">The scanner hits the app you named, not a public echo server</span></a></li><li class="tag"><a href="https://github.com/NVIDIA/NeMo-Relay/pull/1620" target="_blank" rel="noopener"><span class="t-num">#1620</span><span class="t-line">A prompt-cache pricing schema, worked out with the lead maintainer</span></a></li></ul></div>
+      <div class="crate"><div class="crate-head"><h3>LLM4S</h3><a class="crate-all" href="https://github.com/llm4s/llm4s/pulls?q=is%3Apr+is%3Amerged+author%3ASomay-kousis" target="_blank" rel="noopener">see all</a></div><ul class="tags"><li class="tag"><a href="https://github.com/llm4s/llm4s/pull/2614" target="_blank" rel="noopener"><span class="t-num">#2614</span><span class="t-line">RFC 0009, the model call contract</span></a></li><li class="tag"><a href="https://github.com/llm4s/llm4s/pull/3537" target="_blank" rel="noopener"><span class="t-num">#3537</span><span class="t-line">llm4s-eval, the first slice of RFC 0013</span></a></li><li class="tag"><a href="https://github.com/llm4s/llm4s/pull/3421" target="_blank" rel="noopener"><span class="t-num">#3421</span><span class="t-line">MCP tools are pinned when first listed, so a server cannot swap one you approved</span></a></li><li class="tag"><a href="https://github.com/llm4s/llm4s/pull/2562" target="_blank" rel="noopener"><span class="t-num">#2562</span><span class="t-line">A stream is never retried after a chunk reached the caller</span></a></li></ul></div>
+      <div class="crate"><div class="crate-head"><h3>Krkn</h3><a class="crate-all" href="https://github.com/krkn-chaos/krkn/pulls?q=is%3Apr+is%3Amerged+author%3ASomay-kousis" target="_blank" rel="noopener">see all</a></div><ul class="tags"><li class="tag"><a href="https://github.com/krkn-chaos/krkn-ai/pull/535" target="_blank" rel="noopener"><span class="t-num">#535</span><span class="t-line">Combined chaos runs run, instead of being scored without running</span></a></li><li class="tag"><a href="https://github.com/krkn-chaos/krkn/pull/1727" target="_blank" rel="noopener"><span class="t-num">#1727</span><span class="t-line">SYN flood scenarios fail instead of hanging when no attacker pod starts</span></a></li><li class="tag"><a href="https://github.com/krkn-chaos/krkn/pull/1695" target="_blank" rel="noopener"><span class="t-num">#1695</span><span class="t-line">AWS node scenarios fail when the instance wait times out</span></a></li></ul></div>
+      <div class="crate"><div class="crate-head"><h3>Google ADK</h3></div><ul class="tags"><li class="tag"><a href="https://github.com/google/adk-python/pull/7605" target="_blank" rel="noopener"><span class="t-num">#7605</span><span class="t-line">A paused helper agent no longer takes every later turn</span></a></li></ul></div>
+      <div class="crate"><div class="crate-head"><h3>Smaller stalls</h3></div><ul class="tags"><li class="tag"><a href="https://github.com/openvinotoolkit/openvino/pull/38778" target="_blank" rel="noopener"><span class="t-num">#38778</span><span class="t-line">OpenVINO: 4-bit packing matches the C++ core</span></a></li><li class="tag"><a href="https://github.com/mandiant/capa/pull/3243" target="_blank" rel="noopener"><span class="t-num">#3243</span><span class="t-line">capa: CI tracks what Binary Ninja fails</span></a></li><li class="tag"><a href="https://github.com/microsoft/agent-framework/pull/9720" target="_blank" rel="noopener"><span class="t-num">#9720</span><span class="t-line">Agent Framework: streamed runs keep their token usage</span></a></li><li class="tag"><a href="https://github.com/WasmEdge/WasmEdge/pull/5576" target="_blank" rel="noopener"><span class="t-num">#5576</span><span class="t-line">WasmEdge: the WASI tests run in CI again</span></a></li></ul></div>
+    </div>
+  </section>
+
+  <section class="stop" aria-labelledby="s-teams">
+    <h2 class="sign" id="s-teams">Teams</h2>
+    <ul class="badges"><li class="badge"><p class="b-top">hello, I ran</p><h3>Apart x CeSIA sprint</h3><p class="b-when">Sep 2026</p><p>Split a real AI breach into 9 rules for a team of three across time zones. Top 10% of 231.</p></li><li class="badge"><p class="b-top">hello, I ran</p><h3>Fair Launch ideathon</h3><p class="b-when">2026</p><p>Owned the engineering side of a cross-border team. We won.</p></li><li class="badge"><p class="b-top">hello, I ran</p><h3>villow</h3><p class="b-when">Jul to Aug 2026</p><p>Owned the safety layer of an agent orchestrator, then handed work to the interns who joined after.</p></li><li class="badge"><p class="b-top">hello, I ran</p><h3>Standout</h3><p class="b-when">Aug to Nov 2026</p><p>Only engineer for a US client. Live and paying in 7 days.</p></li><li class="badge"><p class="b-top">hello, I ran</p><h3>GDG on Campus</h3><p class="b-when">since Oct 2026</p><p>Run hands-on agent sessions and interview applicants.</p></li><li class="badge"><p class="b-top">hello, I ran</p><h3>Student Gyan Movement</h3><p class="b-when">since Oct 2024</p><p>Run the budget, the teaching drives and the volunteers.</p></li></ul>
+  </section>
+
+  <section class="stop" aria-labelledby="s-built">
+    <h2 class="sign" id="s-built">Things I built</h2>
+    <ul class="prints"><li class="print"><a href="https://github.com/Somay-kousis/Aye-aye" target="_blank" rel="noopener"><svg class="doodle" data-doodle="aye-aye" viewBox="0 0 120 80" aria-hidden="true"></svg><h3>aye aye</h3><p>The person shipping a risky AI-written change explains it out loud, and an independent judge checks the answer.</p></a></li><li class="print"><a href="https://github.com/Somay-kousis/Apocalypse" target="_blank" rel="noopener"><svg class="doodle" data-doodle="door" viewBox="0 0 120 80" aria-hidden="true"></svg><h3>Apocalypse</h3><p>A 9-rule containment standard for agent sandboxes, built from a real escape.</p></a></li><li class="print"><a href="https://github.com/Somay-kousis/Pocket-Change" target="_blank" rel="noopener"><svg class="doodle" data-doodle="coin" viewBox="0 0 120 80" aria-hidden="true"></svg><h3>Pocket Change</h3><p>Spending limits for AI agents. A sub-agent can never hold more than its parent was given.</p></a></li><li class="print"><a href="https://github.com/Somay-kousis/PaperPlanes" target="_blank" rel="noopener"><svg class="doodle" data-doodle="plane" viewBox="0 0 120 80" aria-hidden="true"></svg><h3>PaperPlanes</h3><p>A research companion with memory on CockroachDB. Third at the CockroachDB hackathon.</p></a></li><li class="print"><a href="https://github.com/Somay-kousis/Perceived-Oversight" target="_blank" rel="noopener"><svg class="doodle" data-doodle="eye" viewBox="0 0 120 80" aria-hidden="true"></svg><h3>Perceived Oversight</h3><p>Does a covert informant on an untrusted agent's path beat trusted monitoring at a fixed audit budget?</p></a></li></ul>
+  </section>
+
+  <section class="stop" aria-labelledby="s-words">
+    <h2 class="sign" id="s-words">Letters</h2>
+    <ul class="letters"><li class="letter"><blockquote>"In a little over a month he went from his first pull request to writing RFCs and designs and building key features."</blockquote><p class="sig">Rory Graves<span>LLM4S maintainer</span></p><button class="open-letter" type="button" data-letter="rory">read the whole letter</button></li><li class="letter"><blockquote>"He laid the foundations for taking the Hugging Face breach and dissecting it into clear and measurable steps."</blockquote><p class="sig">Junyi Liu<span>Apart teammate</span></p><button class="open-letter" type="button" data-letter="junyi">read the whole letter</button></li><li class="letter"><blockquote>"Somay brought clear-headed technical leadership to a cross-border team working under a time crunch."</blockquote><p class="sig">Irini Hartzi<span>Fair Launch teammate</span></p><button class="open-letter" type="button" data-letter="irini">read the whole letter</button></li><li class="letter"><blockquote>"His ability to turn an early-stage concept into a technically credible product framework was a particularly valuable part of our submission."</blockquote><p class="sig">Giannis Davarinos<span>Fair Launch teammate</span></p><button class="open-letter" type="button" data-letter="giannis">read the whole letter</button></li></ul>
+  </section>
+
+  <section class="stop stop-end" aria-labelledby="s-hi">
+    <h2 class="sign" id="s-hi">Say hi</h2>
+    <div class="end">
+      <svg class="mailbox" id="mailbox" viewBox="0 0 220 220" aria-hidden="true"></svg>
+      <div>
+        <p>The road ends at my mailbox. If you're building agents, or running a team that does, write to me.</p>
+        <p><a class="big" href="mailto:somaykousis@gmail.com">somaykousis@gmail.com</a></p>
+        <p class="p-links"><a href="https://www.linkedin.com/in/somay-kousis-630ab1313" target="_blank" rel="noopener">LinkedIn</a> <a href="https://github.com/Somay-kousis" target="_blank" rel="noopener">GitHub</a> <a href="https://drive.google.com/file/d/1DRNLJpnWoVsdb7nUy4sztqRyQ7hF7GjL/view" target="_blank" rel="noopener">Resume</a></p>
+      </div>
+    </div>
+  </section>
+  <footer class="p-foot">Made in Gwalior.</footer>
+</div>
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+  <button class="sheet-close" type="button" id="sheet-close" aria-label="Close">close</button>
+  <p class="sheet-meta" id="sheet-meta"></p>
+  <h2 id="sheet-title"></h2>
+  <div class="sheet-body" id="sheet-body"></div>
+  <p class="sheet-foot" id="sheet-foot"></p>
+</dialog>
+<script src="vendor/rough.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="town.js"></script>
+<script src="bots.js"></script>
+<script src="nvidia.js"></script>
+<script src="adk.js"></script>
+<script src="krkn.js"></script>
+<script src="library.js"></script>
+<script src="hall.js"></script>
+<script src="apart.js"></script>
+<script src="home.js"></script>
+<script src="market.js"></script>
+<script src="trail.js"></script>
+<script src="sheet.js"></script>
+<script src="tour.js"></script>
+</body>
+</html>
