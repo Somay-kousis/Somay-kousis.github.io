@@ -18,6 +18,7 @@
       { n: 3466, d: '2 Dec', t: 'the RFC' },
       { n: 3545, d: '6 Dec', t: 'U0: agents that pause for the client' },
       { n: 3699, d: '6 Dec', t: 'U1: the AG-UI module and event output' },
+      { n: 3727, d: '8 Dec', t: 'U2: AguiInput and AguiRun' },
     ] },
     { spine: 'RFC 0013', title: 'RFC 0013: llm4s-eval', color: '#b5c29a', slices: [
       { n: 3445, d: '2 Dec', t: 'the design' },

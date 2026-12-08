@@ -150,9 +150,9 @@ body {
 
 .mk-title { margin: 10px 0 4px; font: 600 30px/1.1 var(--hand); }
 .mk-intro { margin: 0 0 6px; color: var(--ink-soft); }
-#mk-svg { width: 100%; max-width: 900px; height: auto; display: block; }
+#mk-svg { width: 100%; max-width: 1120px; height: auto; display: block; }
 #mk-svg text { font-family: var(--hand); fill: var(--ink); }
-.stalls { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; max-width: 900px; }
+.stalls { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; max-width: 1120px; }
 .stall-card { background: #fbf6ec; border: 2px solid var(--ink); border-radius: 12px 15px 10px 13px; padding: 12px 14px; box-shadow: 3px 3px 0 var(--ink); transition: transform .25s, box-shadow .25s; }
 .stall-card.hot { transform: translateY(-4px); box-shadow: 5px 6px 0 var(--red); }
 .stall-card h3 { margin: 0 0 6px; font: 600 17px/1.2 var(--hand); }

@@ -1,13 +1,13 @@
-// Market street: four stalls for the smaller projects. Hovering a stall lifts its card.
+// Market street: five stalls for the smaller projects. Hovering a stall lifts its card.
 (() => {
   const { el, INK, RED, SOFT, ink, reduce } = window.Town;
   const svg = document.getElementById('mk-svg');
   const rc = rough.svg(svg);
-  const names = ['OpenVINO', 'capa', 'Agent Framework', 'WasmEdge'];
+  const names = ['Anthropic', 'OpenVINO', 'capa', 'Agent Framework', 'WasmEdge'];
   const cards = [...document.querySelectorAll('#scene-market .stall-card')];
   svg.appendChild(rc.line(10, 180, 890, 180, ink({ strokeWidth: 2 })));
   names.forEach((n, i) => {
-    const x = 112 + i * 225;
+    const x = 90 + i * 180;
     const g = el('g', { style: 'cursor:pointer' }, svg);
     el('rect', { x: x - 90, y: 20, width: 180, height: 165, fill: 'transparent' }, g);
     const lift = el('g', {}, g);
