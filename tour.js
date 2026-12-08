@@ -25,6 +25,7 @@
     await wait(rec ? 1000 : 800);
   };
   const scrollToY = (y, secs) => new Promise(res => {
+    y = Math.max(0, Math.min(y, document.documentElement.scrollHeight - innerHeight)); // never aim past the real bottom
     const o = { y: scrollY };
     gsap.to(o, { y, duration: secs, ease: 'power1.inOut', onUpdate: () => scrollTo({ top: o.y, behavior: 'instant' }), onComplete: res });
   });
