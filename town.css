@@ -301,7 +301,7 @@ body.scene-open { overflow: hidden; }
 .tour-btn:hover { transform: rotate(0deg) translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
 .tour-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
 .tour-cap {
-  position: fixed; z-index: 20; left: 50%; bottom: clamp(18px, 5vh, 44px); transform: translateX(-50%);
+  position: fixed; z-index: 20; left: 0; right: 0; margin: 0 auto; width: max-content; bottom: clamp(18px, 5vh, 44px);
   max-width: min(760px, 92vw); display: flex; align-items: center; gap: 16px;
   background: #fbf6ec; border: 2px solid var(--ink); border-radius: 14px; box-shadow: 4px 4px 0 var(--ink);
   padding: 12px 14px 12px 20px; font: 500 clamp(17px, 1.6vw, 22px)/1.35 var(--hand); color: var(--ink);
@@ -319,3 +319,8 @@ body.recording .tour-cap { padding: 14px 24px; font-size: clamp(20px, 1.9vw, 26p
 }
 @media (prefers-reduced-motion: reduce) { .tour-btn { transition: none; } }
 @media (prefers-reduced-motion: reduce) { .scrollcue::after { animation: none; } }
+/* recording a vertical reel: keep the caption out of Instagram's bottom and right overlays */
+@media (max-width: 760px) {
+  body.recording .menu, body.recording .scene-copy p { display: none; }
+  body.recording .tour-cap { left: 5vw; right: auto; margin: 0; max-width: 74vw; bottom: 25vh; font-size: 19px; }
+}
