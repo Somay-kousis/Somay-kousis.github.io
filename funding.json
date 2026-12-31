@@ -1,0 +1,40 @@
+{
+  "$schema": "https://fundingjson.org/schema/v1.1.1.json",
+  "version": "v1.1.1",
+  "entity": {
+    "type": "individual",
+    "role": "contributor",
+    "name": "Somay Kousis",
+    "email": "somaykousis@gmail.com",
+    "phone": "",
+    "description": "I'm an open source contributor from India. In the last 12 months, 176 of my pull requests were merged into public repos I don't own, including NVIDIA's AI agent repos, LLM4S and krkn.\n\nkrkn is a CNCF project that breaks Kubernetes clusters on purpose so teams can see if they recover. I'm a Dedicated Contributor there, with 11 merged pull requests across krkn and krkn-ai, and I review other people's pull requests in both.\n\nGitHub: https://github.com/Somay-kousis",
+    "webpageUrl": {
+      "url": "https://somay-kousis.github.io"
+    }
+  },
+  "funding": {
+    "channels": [
+      {
+        "guid": "bank",
+        "type": "bank",
+        "address": "",
+        "description": "Indian bank transfer. Please email me for the details."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "krkn-provider-fixes",
+        "status": "active",
+        "name": "Contributor fellowship: krkn tests that pass when nothing broke",
+        "description": "Some krkn tests pass when nothing broke. The cloud provider never confirms a machine stopped, the wait times out, and the run still says it passed (krkn#1653). The AWS fix is merged (#1695) and the Azure one is in review (#1745). Over three months I'd fix it for Google Cloud, OpenStack, Alibaba Cloud, IBM Cloud and bare metal, with a test for each, and write it up on the FOSS United forum.",
+        "amount": 150000,
+        "currency": "INR",
+        "frequency": "one-time",
+        "channels": [
+          "bank"
+        ]
+      }
+    ],
+    "history": []
+  }
+}
