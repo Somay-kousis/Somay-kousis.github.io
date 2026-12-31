@@ -12,6 +12,29 @@
       "url": "https://somay-kousis.github.io"
     }
   },
+  "projects": [
+    {
+      "guid": "krkn-contributions",
+      "name": "krkn contributions by Somay Kousis",
+      "description": "My fixes to krkn, a CNCF chaos testing tool for Kubernetes. I'm a contributor to krkn, not its owner or maintainer, and the funding is for my own time on these fixes. Main project: https://github.com/krkn-chaos/krkn",
+      "webpageUrl": {
+        "url": "https://somay-kousis.github.io"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/Somay-kousis/krkn",
+        "wellKnown": "https://github.com/Somay-kousis/krkn/blob/funding/.well-known/funding-manifest-urls"
+      },
+      "licenses": [
+        "spdx:Apache-2.0"
+      ],
+      "tags": [
+        "kubernetes",
+        "chaos-engineering",
+        "testing",
+        "python"
+      ]
+    }
+  ],
   "funding": {
     "channels": [
       {
